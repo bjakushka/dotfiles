@@ -2,6 +2,7 @@
 # tab-color - mark the current Ghostty tab: tinted background (OSC 11) and a heart emoji title prefix.
 # usage: tab-color <color|none> [title]
 # The prefixed title is a tab title override: it stops following the shell title until `none`.
+# In agterm it sets the session background and sidebar tint instead; the title is left alone.
 
 set -euo pipefail
 
@@ -27,10 +28,24 @@ case "${1:-}" in
   *)      usage >&2; exit 1 ;;
 esac
 
-if [ "${TERM_PROGRAM:-}" != ghostty ]; then
-  echo 'tab-color: not running in Ghostty' >&2
-  exit 1
-fi
+case "${TERM_PROGRAM:-}" in
+  ghostty) ;;
+  agterm)
+    # The sidebar tint already marks the session, so there is no emoji to manage
+    if [ -n "$bg" ]; then
+      agtermctl session background color "$bg" --target "$AGTERM_SESSION_ID" >/dev/null
+      agtermctl session tint "$1" --target "$AGTERM_SESSION_ID" >/dev/null
+    else
+      agtermctl session background clear --target "$AGTERM_SESSION_ID" >/dev/null
+      agtermctl session tint clear --target "$AGTERM_SESSION_ID" >/dev/null
+    fi
+    exit 0
+    ;;
+  *)
+    echo 'tab-color: not running in Ghostty or agterm' >&2
+    exit 1
+    ;;
+esac
 
 if [ -n "$bg" ]; then
   printf '\033]11;%s\a' "$bg"
