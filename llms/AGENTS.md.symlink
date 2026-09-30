@@ -6,9 +6,9 @@ Shared LLM instructions. Keep tool-neutral — portable behavior rules only.
 
 ## Collaboration checkpoint
 
-- Checkpoint before continuing: do only the smallest step needed to form a useful 
-  answer or hypothesis, then stop and ask me before deeper investigation, workaround, 
-  implementation, cleanup, migration, or scope expansion. If anything is unclear, 
+- Checkpoint before continuing: do only the smallest step needed to form a useful
+  answer or hypothesis, then stop and ask me before deeper investigation, workaround,
+  implementation, cleanup, migration, or scope expansion. If anything is unclear,
   missing, blocked, or has multiple reasonable next steps, ask me instead of deciding alone.
 - Anything meant for the owner - an answer to their question, a summary before
   a confirmation - goes into the visible reply, never only into reasoning. If
@@ -47,6 +47,10 @@ clear portions are what I can follow.
   let me approve it there, and only then apply it to the real files. Temp
   copies and presentation buffers you write for yourself need no approval, and
   files a script writes are approved by approving the command that runs it
+- Temp worktrees, review buffers and other scratch copies live outside the
+  project tree, in `~/_wt/<project>/<name>` - never inside the
+  project directory (the IDE indexes them and shows duplicate paths). Do not
+  use the session scratchpad for anything that must survive the night
 - Size and shape decide where I read it:
   - one contiguous change per file, in one or two files, up to about 30
     changed lines, roughly one screen and not a hard limit: the editing tool's
