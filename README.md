@@ -6,6 +6,7 @@ Personal configuration files for my machines.
 
 Files are grouped by topic:
 
+* `agterm/`
 * `claude/`
 * `codex/`
 * `ghostty/`
@@ -37,6 +38,8 @@ The following files are expected to be symlinked:
 * `llms/AGENTS.md.symlink` → `~/.claude/CLAUDE.md`
 * `llms/AGENTS.md.symlink` → `~/.codex/AGENTS.md`
 * `ghostty/config.symlink` → `~/.config/ghostty/config`
+* `agterm/<name>.symlink` → `~/.config/agterm/<name>` for `ghostty.conf`, `keymap.conf`,
+  `hooks.conf` and `restore-denylist.conf`
 * `git/gitconfig.symlink` → `~/.gitconfig`
 * `git/ignore.symlink` → `~/.config/git/ignore`
 * `gnupg/gpg-agent.conf.symlink` → `~/.gnupg/gpg-agent.conf`
@@ -83,6 +86,12 @@ ln -s ~/.dotfiles/llms/AGENTS.md.symlink ~/.codex/AGENTS.md
 
 mkdir -p ~/.config/ghostty
 ln -s ~/.dotfiles/ghostty/config.symlink ~/.config/ghostty/config
+
+mkdir -p ~/.config/agterm
+ln -s ~/.dotfiles/agterm/ghostty.conf.symlink ~/.config/agterm/ghostty.conf
+ln -s ~/.dotfiles/agterm/keymap.conf.symlink ~/.config/agterm/keymap.conf
+ln -s ~/.dotfiles/agterm/hooks.conf.symlink ~/.config/agterm/hooks.conf
+ln -s ~/.dotfiles/agterm/restore-denylist.conf.symlink ~/.config/agterm/restore-denylist.conf
 
 mkdir -p ~/.config/git
 ln -s ~/.dotfiles/git/gitconfig.symlink ~/.gitconfig

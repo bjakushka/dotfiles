@@ -1,0 +1,37 @@
+# agterm-scoped Ghostty configuration
+#
+# Applies only to agterm, on top of its bundled defaults. Carries over the parts of
+# ghostty/config.symlink that agterm honors, so "Use my global Ghostty config" in
+# Settings stays off.
+# Reload while running: File > Reload Config, or `agtermctl config reload`.
+# Comments must be on their own line: a trailing "# ..." becomes part of the value.
+#
+# Not here on purpose:
+# - theme, font-size, background-opacity and blur: agterm's Settings window sets them
+#   and wins over this file
+# - quick terminal: agterm has its own, set in keymap.conf and Settings
+# - ssh-terminfo and ssh-env: not supported; run `agtermctl terminfo install <host>`
+
+# Font
+# ==========================
+font-thicken = true
+font-thicken-strength = 0
+adjust-cell-height = 2%
+
+# Mouse and clipboard
+# ==========================
+# Copy selection to the system clipboard
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+
+# Scrollback
+# ==========================
+# History size per terminal, in bytes (default: 10 MB)
+scrollback-limit = 50000000
+
+# Keyboard
+# ==========================
+# Left Option acts as Alt; right Option still types special characters
+macos-option-as-alt = left
+# `shift+enter` inserts new line in terminal
+keybind = shift+enter=text:\x1b\r
