@@ -23,6 +23,7 @@ adjust-cell-height = 2%
 # Copy selection to the system clipboard
 copy-on-select = clipboard
 mouse-hide-while-typing = true
+cursor-click-to-move = true
 
 # Scrollback
 # ==========================
