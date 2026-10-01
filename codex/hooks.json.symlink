@@ -14,6 +14,15 @@
             "command": "printf '%s\\n' 'Collaboration checkpoint: do only the smallest step needed to form a useful answer or hypothesis, then ask before deeper investigation, workaround, implementation, cleanup, migration, or scope expansion.'"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/Applications/agterm.app/Contents/Resources/agent-status/agterm-codex-status.sh; [ ! -x \"$f\" ] || \"$f\" session-start",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -25,6 +34,15 @@
             "command": "printf '%s\\n' 'Collaboration checkpoint: do only the smallest step needed to form a useful answer or hypothesis, then ask before deeper investigation, workaround, implementation, cleanup, migration, or scope expansion.'"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/Applications/agterm.app/Contents/Resources/agent-status/agterm-codex-status.sh; [ ! -x \"$f\" ] || \"$f\" user-prompt-submit",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -34,6 +52,48 @@
           {
             "type": "command",
             "command": "printf '%s\\n' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"Use revdiff for proposed edits before approval. Approval in revdiff is approval to apply that exact change; do not ask again unless the change, scope, or risk changed.\"}}'"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/Applications/agterm.app/Contents/Resources/agent-status/agterm-codex-status.sh; [ ! -x \"$f\" ] || \"$f\" pre-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/Applications/agterm.app/Contents/Resources/agent-status/agterm-codex-status.sh; [ ! -x \"$f\" ] || \"$f\" post-tool-use",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/Applications/agterm.app/Contents/Resources/agent-status/agterm-codex-status.sh; [ ! -x \"$f\" ] || \"$f\" permission-request",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=/Applications/agterm.app/Contents/Resources/agent-status/agterm-codex-status.sh; [ ! -x \"$f\" ] || \"$f\" stop",
+            "timeout": 5
           }
         ]
       }
