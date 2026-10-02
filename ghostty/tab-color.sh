@@ -34,7 +34,7 @@ case "${TERM_PROGRAM:-}" in
     # The sidebar tint already marks the session, so there is no emoji to manage
     if [ -n "$bg" ]; then
       agtermctl session background color "$bg" --target "$AGTERM_SESSION_ID" >/dev/null
-      agtermctl session tint "$1" --target "$AGTERM_SESSION_ID" >/dev/null
+      agtermctl session tint "$1" --on icon,name --target "$AGTERM_SESSION_ID" >/dev/null
     else
       agtermctl session background clear --target "$AGTERM_SESSION_ID" >/dev/null
       agtermctl session tint clear --target "$AGTERM_SESSION_ID" >/dev/null
