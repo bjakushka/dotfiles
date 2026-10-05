@@ -1,12 +1,24 @@
 {
   "syncClaudeAiSkills": false,
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/question-needs-text"
+  },
   "permissions": {
     "allow": [
       "Bash(cp:*)",
       "Bash(grep:*)",
       "Bash(ls:*)",
       "Bash(tail:*)",
-      "Bash(which:*)"
+      "Bash(which:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(head:*)",
+      "Bash(wc:*)",
+      "Bash(realpath:*)",
+      "Read(~/_wt/**)",
+      "Edit(~/_wt/**)"
     ],
     "deny": [
       "SendFeedback"
@@ -134,9 +146,6 @@
   },
   "feedbackDrafts": "off",
   "alwaysThinkingEnabled": false,
-  "env": {
-    "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/question-needs-text"
-  },
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
